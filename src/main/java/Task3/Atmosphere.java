@@ -26,7 +26,7 @@ public class Atmosphere {
     public String describeEscapeSound(double flowRate) {
         if (flowRate < 1) return "Едва слышный воздух уходил наружу ";
         if (flowRate < 5) return "Тоненький свист перерос в шипение воздуха ";
-        return "Тоненький свист перерос в рев воздуха, вырывающегося";
+        return "Тоненький свист перерос в рев воздуха";
     }
 
     public double getPressure() {

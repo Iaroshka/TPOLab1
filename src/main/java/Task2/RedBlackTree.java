@@ -262,28 +262,31 @@ public class RedBlackTree<T extends Comparable<T>> {
         while (z.parent.color == Color.RED) {
             if (z.parent == z.parent.parent.left) {
                 Node y = z.parent.parent.right;
+                //дядя карсный
                 if (y.color == Color.RED) {
                     z.parent.color = Color.BLACK;
                     y.color = Color.BLACK;
                     z.parent.parent.color = Color.RED;
                     z = z.parent.parent;
+                //дядя черный
                 } else {
                     if (z == z.parent.right) {
                         z = z.parent;
                         rotateLeft(z);
                     }
-                    // Case 3
                     z.parent.color = Color.BLACK;
                     z.parent.parent.color = Color.RED;
                     rotateRight(z.parent.parent);
                 }
             } else {
                 Node y = z.parent.parent.left;
+                //дядя карсный
                 if (y.color == Color.RED) {
                     z.parent.color = Color.BLACK;
                     y.color = Color.BLACK;
                     z.parent.parent.color = Color.RED;
                     z = z.parent.parent;
+                // дядя черный
                 } else {
                     if (z == z.parent.left) {
                         z = z.parent;
@@ -303,15 +306,18 @@ public class RedBlackTree<T extends Comparable<T>> {
         while (x != root && x.color == Color.BLACK) {
             if (x == x.parent.left) {
                 Node w = x.parent.right;
+                //брат красный
                 if (w.color == Color.RED) {
                     w.color = Color.BLACK;
                     x.parent.color = Color.RED;
                     rotateLeft(x.parent);
                     w = x.parent.right;
                 }
+                //брат и 2 его ребенка черные
                 if (w.left.color == Color.BLACK && w.right.color == Color.BLACK) {
                     w.color = Color.RED;
                     x = x.parent;
+                //брат черный и дальний ребенок черный
                 } else {
                     if (w.right.color == Color.BLACK) {
                         w.left.color = Color.BLACK;
