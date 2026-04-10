@@ -170,10 +170,10 @@ public class RedBlackTree<T extends Comparable<T>> {
         if (n == NIL) return 1;
 
         if (min != null && n.key.compareTo(min) <= 0) {
-            throw new IllegalStateException("Нарушение BST: ключ <= минимальной границы. key=" + n.key);
+            throw new IllegalStateException("узел должен быть > min, но он <= min");
         }
         if (max != null && n.key.compareTo(max) >= 0) {
-            throw new IllegalStateException("Нарушение BST: ключ >= максимальной границы. key=" + n.key);
+            throw new IllegalStateException("узел должен быть < max, но он >= max");
         }
 
         if (n.left != NIL && n.left.parent != n) throw new IllegalStateException("Неверная ссылка на левого родителя у узла " + n.key);
